@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Formula 1 dünyasını keşfet: hız, teknoloji, takımlar, pilotlar ve yarış hafta sonu.">
+<title>FORMULA 1 | Hızın Sınırında</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#e10600;--ink:#111114;--muted:#a7a7ad;--paper:#f3f3f1;--line:rgba(255,255,255,.13)}
+*{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+body{font-family:Inter,Arial,sans-serif;background:var(--ink);color:#fff;line-height:1.6}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.nav{height:76px;position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 7%;background:rgba(12,12,14,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font:900 30px 'Barlow Condensed';letter-spacing:-1px;font-style:italic}.logo span{color:var(--red)}
+.navlinks{display:flex;gap:30px;align-items:center;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.navlinks a{transition:.2s}.navlinks a:hover{color:var(--red)}
+.nav-cta{background:var(--red);padding:11px 18px;border-radius:3px}
+.menu{display:none;background:none;border:0;color:white;font-size:26px}
+.hero{min-height:740px;height:100vh;max-height:940px;display:flex;align-items:center;position:relative;overflow:hidden;padding:130px 7% 70px;background:linear-gradient(90deg,rgba(7,7,9,.96) 0%,rgba(7,7,9,.76) 42%,rgba(7,7,9,.1) 100%),linear-gradient(0deg,#111114 0%,transparent 35%),url('https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=2000&q=85');background-size:cover;background-position:center}
+.hero:before{content:"";position:absolute;right:-7%;top:18%;width:58%;height:65%;background:url('https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1400&q=85') center/cover;opacity:.0;pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:700px}
+.eyebrow{display:flex;align-items:center;gap:12px;color:#ddd;font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
+.eyebrow:before{content:"";width:38px;height:3px;background:var(--red)}
+h1{font:900 clamp(64px,10vw,138px)/.84 'Barlow Condensed';letter-spacing:-3px;text-transform:uppercase;margin:28px 0}
+h1 span{color:var(--red);display:block}
+.hero p{max-width:510px;color:#d0d0d4;font-size:15px;line-height:1.9}
+.actions{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.btn{padding:15px 23px;border:1px solid #fff;font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;transition:.2s}
+.btn.primary{background:var(--red);border-color:var(--red)}.btn:hover{transform:translateY(-3px);background:#fff;color:#111;border-color:#fff}
+.hero-meta{position:absolute;right:7%;bottom:65px;display:flex;gap:35px;text-transform:uppercase}
+.meta strong{display:block;font:800 32px 'Barlow Condensed'}.meta small{font-size:9px;color:#bbb;letter-spacing:2px}
+.scroll{position:absolute;left:7%;bottom:38px;font-size:9px;letter-spacing:3px;color:#aaa}
+section{padding:110px 7%}
+.section-top{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:48px}
+.kicker{font-size:10px;letter-spacing:3px;color:var(--red);font-weight:800;text-transform:uppercase}
+h2{font:800 clamp(42px,6vw,76px)/.95 'Barlow Condensed';text-transform:uppercase;letter-spacing:-1px;margin-top:12px}
+.section-intro{max-width:390px;color:#aaa;font-size:13px;line-height:1.9}
+.about{background:var(--paper);color:#111}
+.about .section-intro{color:#666}
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
+.about-image{min-height:440px;background:url('https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1200&q=85') center/cover;position:relative}
+.about-image:after{content:"MOTOR SPORLARININ ZİRVESİ";position:absolute;bottom:22px;left:22px;background:var(--red);color:white;padding:12px 16px;font:800 16px 'Barlow Condensed';letter-spacing:1px}
+.about-copy h3{font:800 38px/1.05 'Barlow Condensed';text-transform:uppercase;margin-bottom:20px}
+.about-copy p{color:#555;font-size:14px;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:32px;border-top:1px solid #ccc;padding-top:25px}
+.stat strong{font:900 35px 'Barlow Condensed';color:var(--red);display:block}.stat span{font-size:9px;color:#666;font-weight:800;letter-spacing:1px}
+.weekend{background:#17171a}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#222226;border:1px solid var(--line);padding:28px;min-height:245px;position:relative;overflow:hidden;transition:.25s}
+.card:hover{transform:translateY(-7px);border-color:var(--red)}
+.card-num{font:900 68px 'Barlow Condensed';color:rgba(255,255,255,.08);position:absolute;right:18px;top:5px}
+.card-icon{font-size:26px;margin-bottom:28px}
+.card h3{font:800 26px 'Barlow Condensed';text-transform:uppercase;margin-bottom:10px}
+.card p{font-size:12px;color:#aaa;line-height:1.8}
+.car-section{background:#0b0b0d;overflow:hidden}
+.car-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center}
+.car-copy p{color:#aaa;font-size:14px;margin-top:20px;max-width:430px}
+.car-image{height:430px;background:url('https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&fit=crop&w=1400&q=85') center/cover;position:relative}
+.car-image:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0b0d,transparent 25%,transparent 80%,#0b0b0d)}
+.specs{display:flex;gap:28px;margin-top:30px;flex-wrap:wrap}
+.spec strong{display:block;font:800 28px 'Barlow Condensed';color:var(--red)}.spec span{font-size:9px;color:#aaa;letter-spacing:1px}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#333;margin-top:35px}
+.pillar{background:#111;padding:24px}.pillar b{font:800 22px 'Barlow Condensed';display:block;margin-bottom:8px}.pillar p{font-size:11px;color:#999}
+.circuits{background:#f3f3f1;color:#111}
+.circuits .section-intro{color:#666}
+.track-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.track{height:290px;position:relative;overflow:hidden;background:#222}
+.track img{width:100%;height:100%;object-fit:cover;transition:.5s;opacity:.75}
+.track:hover img{transform:scale(1.07);opacity:1}
+.track:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.9))}
+.track-label{position:absolute;z-index:2;bottom:20px;left:20px;color:white}
+.track-label small{font-size:9px;letter-spacing:2px;color:#ddd}.track-label h3{font:800 27px 'Barlow Condensed';text-transform:uppercase}
+.rules{background:#17171a}
+.rules-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.rule{border-top:2px solid var(--red);padding:22px 5px}
+.rule h3{font:800 24px 'Barlow Condensed';text-transform:uppercase;margin-bottom:8px}
+.rule p{font-size:12px;color:#aaa;max-width:470px}
+.quote{padding:100px 7%;background:var(--red);text-align:center}
+.quote p{font:800 clamp(32px,5vw,62px)/1.05 'Barlow Condensed';text-transform:uppercase;max-width:950px;margin:auto}
+.quote span{display:block;font-size:10px;letter-spacing:3px;margin-top:22px;font-weight:800}
+footer{padding:45px 7%;background:#09090a;display:flex;justify-content:space-between;align-items:center;gap:20px;color:#888;font-size:10px}
+footer .logo{color:#fff}footer a{color:#fff}
+@media(max-width:800px){.nav{padding:0 5%;height:66px}.menu{display:block}.navlinks{display:none;position:absolute;top:66px;left:0;right:0;background:#111;padding:25px 7%;flex-direction:column;align-items:flex-start;gap:20px}.navlinks.open{display:flex}.hero{padding:120px 6% 100px;min-height:690px;background-position:60% center}.hero-meta{left:6%;right:auto;bottom:35px;gap:22px}.scroll{display:none}section{padding:78px 6%}.section-top{display:block}.section-intro{margin-top:20px}.about-grid,.car-grid{grid-template-columns:1fr}.about-image{min-height:300px}.cards,.track-grid{grid-template-columns:1fr 1fr}.car-image{height:300px}.pillars{grid-template-columns:1fr}.track{height:230px}}
+@media(max-width:520px){h1{font-size:68px}.cards,.track-grid,.rules-grid{grid-template-columns:1fr}.hero-meta{gap:17px}.meta strong{font-size:25px}.stats{gap:8px}.stat strong{font-size:29px}.track{height:250px}footer{flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="#anasayfa">F<span>1</span></a>
+  <button class="menu" id="menu" aria-label="Menüyü aç">☰</button>
+  <nav class="navlinks" id="navlinks">
+    <a href="#hakkinda">F1 Nedir?</a><a href="#hafta-sonu">Yarış Hafta Sonu</a><a href="#arac">F1 Aracı</a><a href="#pistler">Pistler</a><a href="#kurallar" class="nav-cta">Kuralları Keşfet</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="anasayfa">
+  <div class="hero-content">
+    <div class="eyebrow">Hızın, tutkunun ve teknolojinin zirvesi</div>
+    <h1>Limitleri <span>zorla.</span></h1>
+    <p>Motor sporlarının en prestijli sahnesine hoş geldin. Saniyelerin, stratejinin ve cesaretin şampiyonu belirlediği Formula 1 dünyasını keşfet.</p>
+    <div class="actions"><a class="btn primary" href="#hakkinda">F1 Dünyasını Keşfet</a><a class="btn" href="#hafta-sonu">Yarış Nasıl İşler?</a></div>
+  </div>
+  <div class="hero-meta"><div class="meta"><strong>300+</strong><small>KM/SA HIZ</small></div><div class="meta"><strong>20</strong><small>ELİT PİLOT</small></div><div class="meta"><strong>1</strong><small>ŞAMPİYONLUK</small></div></div>
+  <div class="scroll">↓ &nbsp; AŞAĞI KAYDIR</div>
+</section>
+
+<section class="about" id="hakkinda">
+  <div class="section-top"><div><div class="kicker">01 / Formula 1'e giriş</div><h2>F1 NEDİR?</h2></div><p class="section-intro">Sadece hızlı gitmek değil; mühendislik, takım çalışması, strateji ve insan sınırlarının birleşimi.</p></div>
+  <div class="about-grid">
+    <div class="about-image" role="img" aria-label="Motor sporları otomobili"></div>
+    <div class="about-copy">
+      <h3>Dünyanın en üst düzey motor sporları organizasyonu.</h3>
+      <p>Formula 1, dünyanın farklı ülkelerinde düzenlenen Grand Prix yarışlarından oluşan uluslararası bir tek koltuklu otomobil şampiyonasıdır.</p>
+      <p>Takımlar kendi araçlarını geliştirir. Pilotlar pistte mücadele ederken mühendisler verileri analiz eder, stratejistler en doğru pit stop zamanını belirlemeye çalışır.</p>
+      <div class="stats"><div class="stat"><strong>1950</strong><span>İLK ŞAMPİYONA</span></div><div class="stat"><strong>GP</strong><span>GRAND PRIX</span></div><div class="stat"><strong>∞</strong><span>ADRENALİN</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="weekend" id="hafta-sonu">
+  <div class="section-top"><div><div class="kicker">02 / Pistte bir hafta sonu</div><h2>YARIŞ HAFTA SONU</h2></div><p class="section-intro">Bir Grand Prix hafta sonu, yarış gününden önce başlayan hazırlık ve rekabet dolu seanslardan oluşur.</p></div>
+  <div class="cards">
+    <article class="card"><span class="card-num">01</span><div class="card-icon">◷</div><h3>Serbest Antrenman</h3><p>Pilotlar pisti tanır, araç ayarlarını dener ve lastik performansını ölçer. Takımlar yarış için veri toplar.</p></article>
+    <article class="card"><span class="card-num">02</span><div class="card-icon">⌁</div><h3>Sıralama Turları</h3><p>Pilotlar en hızlı tur zamanını yapmaya çalışır. Elde edilen sonuçlar, yarışın başlangıç dizilişini belirler.</p></article>
+    <article class="card"><span class="card-num">03</span><div class="card-icon">🏁</div><h3>Büyük Yarış</h3><p>Start ışıkları söner ve mücadele başlar. Pilotlar pozisyon kazanmak, lastiklerini korumak ve finişe ulaşmak için yarışır.</p></article>
+  </div>
+</section>
+
+<section class="car-section" id="arac">
+  <div class="car-grid">
+    <div class="car-copy"><div class="kicker">03 / Mühendislik harikası</div><h2>SADECE BİR<br>ARABA DEĞİL.</h2><p>Formula 1 araçları; aerodinamik, hibrit güç üniteleri, gelişmiş fren sistemleri ve son teknoloji malzemelerle tasarlanır. Her detay pistte zaman kazanmak için geliştirilir.</p>
+      <div class="specs"><div class="spec"><strong>300+</strong><span>KM/SA AZAMİ HIZ</span></div><div class="spec"><strong>5G</strong><span>GÜÇLÜ YANAL KUVVET</span></div><div class="spec"><strong>HYBRID</strong><span>GÜÇ ÜNİTESİ</span></div></div>
+    </div>
+    <div class="car-image" role="img" aria-label="Yarış otomobili"></div>
+  </div>
+  <div class="pillars"><div class="pillar"><b>Aerodinamik</b><p>Kanatlar ve gövde tasarımı, yere basma kuvveti ve hava direncini dengeler.</p></div><div class="pillar"><b>Güç Ünitesi</b><p>İçten yanmalı motor ve elektrik sistemleri birlikte yüksek performans üretir.</p></div><div class="pillar"><b>Strateji</b><p>Lastik seçimi, yakıt yönetimi ve pit stop kararları yarışın kaderini değiştirebilir.</p></div></div>
+</section>
+
+<section class="circuits" id="pistler">
+  <div class="section-top"><div><div class="kicker">04 / Efsanevi rotalar</div><h2>YARIŞIN SAHNESİ</h2></div><p class="section-intro">Her pistin karakteri farklıdır. Dar sokaklar, uzun düzlükler ve zorlu virajlar pilotları sınar.</p></div>
+  <div class="track-grid">
+    <article class="track"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=80" alt="Monako şehir manzarası"><div class="track-label"><small>MONTE CARLO</small><h3>Monako GP</h3></div></article>
+    <article class="track"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" alt="Spa bölgesinden doğa manzarası"><div class="track-label"><small>STAVELOT</small><h3>Belçika GP</h3></div></article>
+    <article class="track"><img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80" alt="Abu Dabi şehir manzarası"><div class="track-label"><small>YAS MARINA</small><h3>Abu Dabi GP</h3></div></article>
+  </div>
+</section>
+
+<section class="rules" id="kurallar">
+  <div class="section-top"><div><div class="kicker">05 / Mücadelenin kuralları</div><h2>OYUNUN KURALLARI</h2></div><p class="section-intro">F1'i heyecanlı yapan yalnızca hız değil; doğru zamanda verilen doğru kararlardır.</p></div>
+  <div class="rules-grid">
+    <article class="rule"><h3>Puan Sistemi</h3><p>Grand Prix yarışında ilk 10 sırayı alan pilotlar, bitiriş pozisyonlarına göre şampiyona puanı kazanır.</p></article>
+    <article class="rule"><h3>Pit Stop</h3><p>Pilotlar lastik değiştirmek veya gerekli kontrolleri yapmak için pit alanına girer. Hızlı ve hatasız pit stop çok önemlidir.</p></article>
+    <article class="rule"><h3>Lastik Seçimi</h3><p>Kuru zemin lastikleri farklı sertlik seçeneklerine sahiptir. Takımlar hava ve pist koşullarına göre seçim yapar.</p></article>
+    <article class="rule"><h3>Bayraklar</h3><p>Bayraklar pilotlara pistteki durum hakkında bilgi verir. Örneğin sarı bayrak tehlike olduğunu ve dikkat edilmesi gerektiğini bildirir.</p></article>
+  </div>
+</section>
+
+<div class="quote"><p>“Sınır, yalnızca onu geçmeye cesaret edene kadar vardır.”</p><span>FORMULA 1 — HIZIN SINIRINDA</span></div>
+</main>
+<footer><a class="logo" href="#anasayfa">F<span>1</span></a><span>© 2026 FORMULA 1 TANITIM SAYFASI · EĞİTİM / KİŞİSEL PROJE</span><a href="#anasayfa">YUKARI ↑</a></footer>
+<script>
+const menu=document.getElementById('menu');
+const links=document.getElementById('navlinks');
+menu.addEventListener('click',()=>links.classList.toggle('open'));
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+</script>
+</body>
+</html>
